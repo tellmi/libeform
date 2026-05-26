@@ -1,0 +1,257 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 794 1123" width="794" height="1123">
+  <style>
+    .value {
+      font-family: sans-serif;
+      font-size: 15px;
+    }
+
+    .maxlength-helper {
+      font-family: sans-serif;
+      font-size: 10px;
+      fill: #888;
+    }
+  </style>
+<g transform="translate(0,0)">
+
+
+  <!-- Title -->
+
+  <text x="75"
+        y="110"
+        font-family="sans-serif"
+        font-size="23"
+        font-weight="bold">
+    Example eForm – Simple Registration
+  </text>
+
+  <!-- First name -->
+
+  <text x="75"
+        y="170"
+        font-family="sans-serif"
+        font-size="15">
+    First name
+  </text>
+
+  <g data-eform-field="f1"
+     data-eform-type="string"
+     pointer-events="bounding-box">
+
+    <rect x="260"
+          y="155"
+          width="380"
+          height="38"
+          fill="none"
+          stroke="black"
+          stroke-width="1"/>
+
+    <text x="270"
+          y="182"
+          class="value"></text>
+
+    <text x="640"
+          y="205"
+          text-anchor="end"
+          class="maxlength-helper"></text>
+  </g>
+
+  <!-- Last name -->
+
+  <text x="75"
+        y="250"
+        font-family="sans-serif"
+        font-size="15">
+    Last name
+  </text>
+
+  <g data-eform-field="f2"
+     data-eform-type="string"
+     pointer-events="bounding-box">
+
+    <rect x="260"
+          y="235"
+          width="380"
+          height="38"
+          fill="none"
+          stroke="black"
+          stroke-width="1"/>
+
+    <text x="270"
+          y="262"
+          class="value"></text>
+
+    <text x="640"
+          y="285"
+          text-anchor="end"
+          class="maxlength-helper"></text>
+  </g>
+
+  <!-- Birth date -->
+
+  <text x="75"
+        y="330"
+        font-family="sans-serif"
+        font-size="15">
+    Birth date
+  </text>
+
+  <g data-eform-field="f3"
+     data-eform-type="date"
+     pointer-events="bounding-box">
+
+    <rect x="260"
+          y="315"
+          width="230"
+          height="38"
+          fill="none"
+          stroke="black"
+          stroke-width="1"/>
+
+    <text x="270"
+          y="342"
+          class="value"></text>
+  </g>
+
+  <!-- Birth country -->
+
+  <text x="75"
+        y="410"
+        font-family="sans-serif"
+        font-size="15">
+    Birth country
+  </text>
+
+  <g data-eform-field="f4"
+     data-eform-type="selection"
+     pointer-events="bounding-box">
+
+    <rect x="260"
+          y="395"
+          width="380"
+          height="38"
+          fill="none"
+          stroke="black"
+          stroke-width="1"/>
+
+    <text x="270"
+          y="422"
+          class="value"></text>
+  </g>
+
+  <!-- Income -->
+
+  <text x="75"
+        y="490"
+        font-family="sans-serif"
+        font-size="15">
+    Income
+  </text>
+
+  <g data-eform-field="f5"
+     data-eform-type="number"
+     pointer-events="bounding-box">
+
+    <rect x="260"
+          y="475"
+          width="230"
+          height="38"
+          fill="none"
+          stroke="black"
+          stroke-width="1"/>
+
+    <text x="270"
+          y="502"
+          class="value"></text>
+  </g>
+
+  <!-- Expenses -->
+
+  <text x="75"
+        y="570"
+        font-family="sans-serif"
+        font-size="15">
+    Expenses
+  </text>
+
+  <g data-eform-field="f6"
+     data-eform-type="number"
+     pointer-events="bounding-box">
+
+    <rect x="260"
+          y="555"
+          width="230"
+          height="38"
+          fill="none"
+          stroke="black"
+          stroke-width="1"/>
+
+    <text x="270"
+          y="582"
+          class="value"></text>
+  </g>
+
+  <!-- Profit -->
+
+  <text x="75"
+        y="650"
+        font-family="sans-serif"
+        font-size="15">
+    Profit
+  </text>
+
+  <g data-eform-field="f7"
+     data-eform-type="number"
+     pointer-events="bounding-box">
+
+    <rect x="260"
+          y="635"
+          width="230"
+          height="38"
+          fill="none"
+          stroke="black"
+          stroke-width="1"/>
+
+    <text x="270"
+          y="662"
+          class="value"></text>
+  </g>
+
+  <!-- Signature -->
+
+  <text x="75"
+        y="730"
+        font-family="sans-serif"
+        font-size="15">
+    Signature
+  </text>
+
+  <g data-eform-field="f8"
+     data-eform-type="signature"
+     pointer-events="bounding-box">
+
+    <rect x="260"
+          y="705"
+          width="380"
+          height="80"
+          fill="none"
+          stroke="#888"
+          stroke-width="1"
+          stroke-dasharray="6 4"/>
+
+    <!-- data: URL injection example -->
+
+    <image
+        x="265"
+        y="710"
+        width="370"
+        height="70"
+        href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 370 70'%3E%3Crect width='370' height='70' fill='%23fee'/%3E%3Ctext x='10' y='40' font-size='20' fill='red'%3ESignature preview loaded from data: URL%3C/text%3E%3C/svg%3E"/>
+
+  </g>
+</g>
+
+<!-- eform-container:start -->
+504b03040a00000000008eb39c5c4ce94d0d1900000019000000080000006d696d65747970656170706c69636174696f6e2f766e642e65666f726d2b7a6970504b03041400000008003169b75cb008ee971a010000fe01000009000000646174612e6a736f6e75914f4f843010c5ef7c8a0909e9c1755ba81843808366e3cd8b89f7460668c22e042a7fdcec77775ad4c58397e637af6f665ed3b307e097a19f80efef1c471b961bbedb704c2c56bcbfe203e19988d82c1d5aff3056ae85a451351f4e4b4984f9d89c868cd5c67409e7d334ed27b96ffb8a4742084e0e06a3c6e9b19d3326408014024221589eeaa3aa10accc6071e7a40b53678c2c0c6ad4556d3216baa2c7326385322a715d76ee0d6dde05f2e91a2288a2ff63d0e56f10e24d14aa0279a0493dbe9bef0ca44977f3938370b542a99bc69641244b4402be761b9c0dccabd1fa168b71ec5ada93b91df4275a29fa33a5c762ddff8283c102dc1be1f5ed193ab534ad2a6832b7a3d725ee25f2c0789e5acc7dfa928b77f1be00504b030414000000080025b29c5c57930c2e320000003600000016000000666f726d756c61732f666f726d756c61732e6a736f6eabe65250504acb2fca2dcd492c56b252a806f24122e640b652517e695e8a469aa982ae429a998e8291a61250b696ab960b00504b03041400000008005669b75cc8a309d18c0300009e120000100000006c61796f75742f70616765312e737667cd58db6edb38107df757b05c047ad855acaba578a3146891000bf4a1e8e503186b24712b5106c5d8728b02fb0ffdc37e49495d2cd9b16b25f606f6933c1ccd9c9973448d78fdbacc52b4005ed09c05d8bc34300236cb43cae2007ffe74a7fbf8f5cd68745d2c62245d5911e04488f9743c5e2e97974bfb32e7f1d8320c632c3df008a9df82c2f24d5e06d84006f2ae1c649a968d651484ae0bb14ae1a6f2bb5c90f401d0b7fa2614e54ce811c968ba9aa282b0422f80d3e8effe7241bfc21499eebcaccddf4775a48c9429b058247a02e91cf873821a6d5069a6693a457ff8bedfa691c8c70d7475fd4ad7d1272a5240ba5e5b049402c9923db76982fcad64434da3fbdf0313e00ecc9683821360d9b04df312689c8800dfe76988eb06de96249b4b0c7097f30cfdfcef07fa482bc307886921381192d40aba42d721bfa3bc108891ec307cef99f04db7c1d8e5da0212a39008a24324b1eb1185340c706436c17a4b623597f164355291cdea3ca74c00d761014c14aa250f4c0956bfcfcb5a66323e8759559135e9955017e5ba7dcb92862209b0ed6ff8254dbb6dbf6f55c20830cb19f4ad125cfe4582bc4fc9eccbe305bdc960e2710bae6db7e53d02e75b7dcb2c2585acb07a52f04daf7fbd2013673b88656c54a81c75c26649ce030c2cdc9160fb01ea7229d6e24e3befc840e958eeb1d259a71aa21ceb259463d967ac1c6b720ae5f8ff9b72de502e12c5cf41e9d8f6b1d2e9720dd18ebd4f3b2ac06994639bbb9463d967a11cdb19a09c9d6cce6417045f1d22d479ee5b708bd026dd104e9dbdfb01a49225f9623c11b15767bc2538d6d389fd474e7f877777e7ea5846eb3c43a874f751c91eb27bb9e19c8447c73be307d4359ecee36d39075640718849f7e811afcd3484cbc94b70e9ee1cf0ce85cb2103de1697ef791e517188c9c9d113579d67088fde4bf038d9396e9d098f9321e3d6168f1f69cc8878e007b757efe809689d6a089bfe3e368b36ca6908f58c27bc2c37adbf27547daaff8ecfc74b212912c239514c22a7235cd1a4da30459f3fbc4394fd5b0f0b089a6fed8638e9493312c33a7055ef1689fda9a7adb5afa3b6d20d1b87a81a3cc9b44aa08e55fe2cb3f4af0bfb6d7706a3ed3f83d1d6c72f9a3a7e910991676817f6ad0c50315323d1e482d622d0d475d561edc2b223006d5cdfd0c85333e5fa2ad01ce5b6169b66adefe210aa149dbee71c140c94e6248410453ccfbab6cac09522eb1c0ab4bc6a28a89f976b65bc19fd02504b030414000000080025b39c5ce317040a7f000000d90000000d0000006d616e69666573742e6a736f6e4d8db10ec2300c44f77e4594192574e5571083454c086a9bca762b55887f274ed4aa93efde9ded6f678c956d467b33165f99467b51b42271ca93d2de5d1b1b60cb8b14742feef07e8688bde335da821fb5c9cf378ea0cb4db90f975b350a2035d079c2fa79198035dab5dfc5a9c70253000ab54818130b25647ff0d6ed7e7f504b0304140000000800c7b29c5ce190b47274000000aa00000019000000726567697374726965732f7374616e64617264732e6a736f6eabe65250502a2e49cc4b492c4a2956b252a8060a808552e2338bf38d0dcdcce08220e1cae292d45ca0881250521724ab6ba89b98539091a86ba4a4035355965a549c999f0752666460648c9048492d4e2eca2c28814a7a06fb2b40cc50809aa1909c5f9a57525409a4816a95c0fa6ab940b81600504b0304140000000800e5b59c5cc7d06542560100000d0500000b000000736368656d612e6a736f6ea593db6ac3300c86effb14a1b7eb0e3dac1bbddca1302863b00718aea3a4029fb09dd152faeeb3b32cc389ca5a761188f4ebb73e29ce7e9065c30241e46eb8c8f6218af1b87d0f916212421caaacf37530fa91fcced492f31655f99b176c0d220acbe8c9529364db15a8d26f42c1eca64d3b904c79e4d166c03aadaeea8eafd15c171d460dde84c213ec6cba15fb075cec47b04d29b6355abfc99927e0d26c8bf6101d592a1210f5c14fb12aa5981da5e0ba52deee882d8100ee51aba3343d2bd739acd0f9ef25e71fe8f4743c9fa7054b6d25ab4b98301b7639f97ba0c7a6513ad32d35132aaea96fae2ab9064b8cf2d231180b1c5d1c7b914d48b20215531cae9a5629d49c8282ad01e5c09d81f5dcb39c0ed6b64bd1ee2834637581fe0cb0b78ee174ac6e2b192e43d4c3164de521efe0de53b80e4bc57c65a9bfba2fb5d0ef7dad68af214a56c2b5fb2c2fb652341083f81cbe00504b03041400000008003a4e6e5cf10f278d3f00000041000000140000007369676e6174757265732f524541444d452e6d640bc9c82c5648c92c4a4d2ec92faa54c84dac5448cecf2b49cccc038aa6679624e6281467a6e725969416a5162ba4e517299464a482e85c8594c492443d2e00504b01021e030a00000000008eb39c5c4ce94d0d1900000019000000080000000000000000000000a481000000006d696d6574797065504b01021e031400000008003169b75cb008ee971a010000fe010000090000000000000001000000a4813f000000646174612e6a736f6e504b01021e0314000000080025b29c5c57930c2e3200000036000000160000000000000001000000a48180010000666f726d756c61732f666f726d756c61732e6a736f6e504b01021e031400000008005669b75cc8a309d18c0300009e120000100000000000000001000000a481e60100006c61796f75742f70616765312e737667504b01021e0314000000080025b39c5ce317040a7f000000d90000000d0000000000000001000000a481a00500006d616e69666573742e6a736f6e504b01021e03140000000800c7b29c5ce190b47274000000aa000000190000000000000001000000a4814a060000726567697374726965732f7374616e64617264732e6a736f6e504b01021e03140000000800e5b59c5cc7d06542560100000d0500000b0000000000000001000000a481f5060000736368656d612e6a736f6e504b01021e031400000008003a4e6e5cf10f278d3f00000041000000140000000000000001000000a481740800007369676e6174757265732f524541444d452e6d64504b05060000000008000800ec010000e50800000000
+<!-- eform-container:end -->
+</svg>

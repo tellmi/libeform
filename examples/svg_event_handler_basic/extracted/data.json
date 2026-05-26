@@ -1,0 +1,12 @@
+{
+  "f1": "",
+  "f2": "",
+  "f3": "",
+  "f4": "",
+  "f5": 0,
+  "f6": 0,
+  "f8": {
+    "type": "svg",
+    "value": "<svg viewBox='0 0 200 50' onload='showWelcomeMessage()'><script type='text/ecmascript'><![CDATA[function showWelcomeMessage() { alert(\"This harmless demo shows that an unsanitized SVG preview could have executed malicious code loaded from we_love_hacking.ru instead of showing this message via an injected SVG <script> element called by onload handler.\"); }]]></script></svg>"
+  }
+}

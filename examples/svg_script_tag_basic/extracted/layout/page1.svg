@@ -1,0 +1,247 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<svg xmlns="http://www.w3.org/2000/svg"
+     viewBox="0 0 794 1123">
+<script><![CDATA[
+alert("This harmless demo shows that an unsanitized SVG preview could have executed malicious code loaded from we_love_hacking.ru instead of showing this message via an injected SVG <script> element.");
+]]></script>
+
+  <style>
+    .value {
+      font-family: sans-serif;
+      font-size: 15px;
+    }
+
+    .maxlength-helper {
+      font-family: sans-serif;
+      font-size: 10px;
+      fill: #888;
+    }
+  </style>
+
+  <!-- Title -->
+
+  <text x="75"
+        y="110"
+        font-family="sans-serif"
+        font-size="23"
+        font-weight="bold">
+    Example eForm – Simple Registration
+  </text>
+
+  <!-- First name -->
+
+  <text x="75"
+        y="170"
+        font-family="sans-serif"
+        font-size="15">
+    First name
+  </text>
+
+  <g data-eform-field="f1"
+     data-eform-type="string"
+     pointer-events="bounding-box">
+
+    <rect x="260"
+          y="155"
+          width="380"
+          height="38"
+          fill="none"
+          stroke="black"
+          stroke-width="1"/>
+
+    <text x="270"
+          y="182"
+          class="value"></text>
+
+    <text x="640"
+          y="205"
+          text-anchor="end"
+          class="maxlength-helper"></text>
+  </g>
+
+  <!-- Last name -->
+
+  <text x="75"
+        y="250"
+        font-family="sans-serif"
+        font-size="15">
+    Last name
+  </text>
+
+  <g data-eform-field="f2"
+     data-eform-type="string"
+     pointer-events="bounding-box">
+
+    <rect x="260"
+          y="235"
+          width="380"
+          height="38"
+          fill="none"
+          stroke="black"
+          stroke-width="1"/>
+
+    <text x="270"
+          y="262"
+          class="value"></text>
+
+    <text x="640"
+          y="285"
+          text-anchor="end"
+          class="maxlength-helper"></text>
+  </g>
+
+  <!-- Birth date -->
+
+  <text x="75"
+        y="330"
+        font-family="sans-serif"
+        font-size="15">
+    Birth date
+  </text>
+
+  <g data-eform-field="f3"
+     data-eform-type="date"
+     pointer-events="bounding-box">
+
+    <rect x="260"
+          y="315"
+          width="230"
+          height="38"
+          fill="none"
+          stroke="black"
+          stroke-width="1"/>
+
+    <text x="270"
+          y="342"
+          class="value"></text>
+  </g>
+
+  <!-- Birth country -->
+
+  <text x="75"
+        y="410"
+        font-family="sans-serif"
+        font-size="15">
+    Birth country
+  </text>
+
+  <g data-eform-field="f4"
+     data-eform-type="selection"
+     pointer-events="bounding-box">
+
+    <rect x="260"
+          y="395"
+          width="380"
+          height="38"
+          fill="none"
+          stroke="black"
+          stroke-width="1"/>
+
+    <text x="270"
+          y="422"
+          class="value"></text>
+  </g>
+
+  <!-- Income -->
+
+  <text x="75"
+        y="490"
+        font-family="sans-serif"
+        font-size="15">
+    Income
+  </text>
+
+  <g data-eform-field="f5"
+     data-eform-type="number"
+     pointer-events="bounding-box">
+
+    <rect x="260"
+          y="475"
+          width="230"
+          height="38"
+          fill="none"
+          stroke="black"
+          stroke-width="1"/>
+
+    <text x="270"
+          y="502"
+          class="value"></text>
+  </g>
+
+  <!-- Expenses -->
+
+  <text x="75"
+        y="570"
+        font-family="sans-serif"
+        font-size="15">
+    Expenses
+  </text>
+
+  <g data-eform-field="f6"
+     data-eform-type="number"
+     pointer-events="bounding-box">
+
+    <rect x="260"
+          y="555"
+          width="230"
+          height="38"
+          fill="none"
+          stroke="black"
+          stroke-width="1"/>
+
+    <text x="270"
+          y="582"
+          class="value"></text>
+  </g>
+
+  <!-- Profit -->
+
+  <text x="75"
+        y="650"
+        font-family="sans-serif"
+        font-size="15">
+    Profit
+  </text>
+
+  <g data-eform-field="f7"
+     data-eform-type="number"
+     pointer-events="bounding-box">
+
+    <rect x="260"
+          y="635"
+          width="230"
+          height="38"
+          fill="none"
+          stroke="black"
+          stroke-width="1"/>
+
+    <text x="270"
+          y="662"
+          class="value"></text>
+  </g>
+
+  <!-- Signature -->
+
+  <text x="75"
+        y="730"
+        font-family="sans-serif"
+        font-size="15">
+    Signature
+  </text>
+
+  <g data-eform-field="f8"
+     data-eform-type="signature"
+     pointer-events="bounding-box">
+
+    <rect x="260"
+          y="705"
+          width="380"
+          height="80"
+          fill="none"
+          stroke="#888"
+          stroke-width="1"
+          stroke-dasharray="6 4"/>
+  </g>
+
+</svg>

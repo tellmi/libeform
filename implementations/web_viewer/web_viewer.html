@@ -1,0 +1,811 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+<meta charset="UTF-8">
+
+<title>eForm Viewer</title>
+
+<link
+  rel="icon"
+  type="image/svg+xml"
+  href="./icon/eForm_min.svg"
+>
+
+<!-- ==================================
+     JSZIP
+================================== -->
+
+<script type="module">
+
+import JSZip
+from "https://cdn.jsdelivr.net/npm/jszip@3.10.1/+esm";
+
+/**
+ * Global JSZip exposure.
+ *
+ * IMPORTANT:
+ * Some legacy/runtime modules still
+ * expect window.JSZip.
+ */
+window.JSZip = JSZip;
+
+</script>
+
+<style>
+
+/* ==================================
+   BASE LAYOUT
+================================== */
+
+body {
+
+  font-family:
+    sans-serif;
+
+  margin: 0;
+
+  background:
+    #e9ecef;
+}
+
+h2 {
+
+  margin:
+    20px;
+}
+
+/* ==================================
+   TOOLBAR
+================================== */
+
+#toolbar {
+
+  position:
+    fixed;
+
+  top: 0;
+  left: 0;
+  right: 0;
+
+  background:
+    white;
+
+  padding:
+    12px 20px;
+
+  box-shadow:
+    0 2px 6px rgba(0,0,0,0.15);
+
+  display:
+    flex;
+
+  gap:
+    10px;
+
+  align-items:
+    center;
+
+  z-index:
+    1000;
+}
+
+/* ==================================
+   VIEWER CONTAINER
+================================== */
+
+#container {
+
+  margin-top:
+    80px;
+
+  display:
+    flex;
+
+  flex-direction:
+    column;
+
+  align-items:
+    center;
+
+  padding:
+    30px;
+
+  gap:
+    30px;
+}
+
+/* ==================================
+   PAGE
+================================== */
+
+.page {
+
+  background:
+    white;
+
+  padding:
+    20px;
+
+  box-shadow:
+    0 6px 18px rgba(0,0,0,0.2);
+}
+
+/* ==================================
+   SVG SCALING
+================================== */
+
+.page svg {
+
+  width:
+    850px;
+
+  max-width:
+    100%;
+
+  height:
+    auto;
+
+  display:
+    block;
+}
+
+/* ==================================
+   CANONICAL SVG STYLING
+
+   IMPORTANT:
+   SVG templates contain:
+   - structure
+   - geometry
+
+   Viewer owns presentation styling.
+
+   Scope styles to:
+     .page svg
+
+   Prevents collisions with:
+   - HTML overlays
+   - editor UI
+   - future themes
+================================== */
+
+/* ---------- labels ---------- */
+
+.page svg .label {
+
+  font-size:
+    4px;
+
+  font-family:
+    sans-serif;
+
+  fill:
+    #000;
+}
+
+/* ---------- field geometry ---------- */
+
+.page svg .field {
+
+  fill:
+    none;
+
+  stroke:
+    black;
+
+  stroke-width:
+    0.3;
+}
+
+/* ---------- section headings ---------- */
+
+.page svg .section {
+
+  font-size:
+    5px;
+
+  font-weight:
+    bold;
+
+  font-family:
+    sans-serif;
+
+  fill:
+    #000;
+}
+
+/* ---------- document title ---------- */
+
+.page svg .title {
+
+  font-size:
+    5.5px;
+
+  font-weight:
+    bold;
+
+  font-family:
+    sans-serif;
+
+  fill:
+    #000;
+}
+
+/* ---------- rendered values ---------- */
+
+.page svg .value {
+
+  font-size:
+    4px;
+
+  font-family:
+    sans-serif;
+
+  fill:
+    #000;
+}
+
+/* ==================================
+   FIELD INTERACTION
+================================== */
+
+[data-eform-field] {
+
+  pointer-events:
+    all;
+
+  cursor:
+    text;
+}
+
+[data-eform-field]:hover {
+
+  stroke:
+    #0066ff;
+
+  fill:
+    rgba(0,102,255,0.08);
+}
+
+/* ---------- computed fields ---------- */
+
+[data-eform-computed] {
+
+  stroke:
+    #999;
+
+  stroke-dasharray:
+    4 2;
+}
+
+/* ---------- slider interaction ---------- */
+
+[data-eform-field].slider-field {
+
+  fill-opacity:
+    0;
+
+  stroke:
+    transparent;
+
+  cursor:
+    pointer;
+}
+
+[data-eform-field].slider-field:hover {
+
+  fill:
+    rgba(0,102,255,0.08);
+
+  opacity:
+    0.9;
+}
+
+/* ---------- active field ---------- */
+
+[data-eform-field].active {
+
+  stroke:
+    #ff6600;
+}
+
+/* ==================================
+   AUXILIARY LABELS
+================================== */
+
+[data-eform-label] {
+
+  pointer-events:
+    none;
+
+  user-select:
+    none;
+
+  fill:
+    #000;
+
+  font-size:
+    14px;
+}
+
+.field-id {
+
+  font-size:
+    3px;
+
+  fill:
+    #777;
+}
+
+.char-counter {
+
+  font-size:
+    3px;
+
+  fill:
+    #888;
+}
+
+/* ==================================
+   ACTIVE EDITOR OVERLAY
+================================== */
+
+input.eform-editor,
+textarea.eform-editor {
+
+  font-size:
+    14px;
+
+  padding:
+    0 8px;
+
+  border:
+    2px solid #0066ff;
+
+  background:
+    white;
+
+  outline:
+    none;
+
+  box-sizing:
+    border-box;
+
+  margin:
+    0;
+
+  min-width:
+    0;
+
+  min-height:
+    0;
+}
+
+/* ==================================
+   SIGNATURE
+================================== */
+
+.signature {
+
+  pointer-events:
+    none;
+}
+
+/* ==================================
+   FORMULA DEBUG
+================================== */
+
+.formula-target {
+
+  stroke:
+    #007bff !important;
+
+  stroke-width:
+    2.5 !important;
+
+  fill:
+    rgba(0,123,255,0.08);
+}
+
+.formula-source {
+
+  stroke:
+    #28a745 !important;
+
+  stroke-width:
+    2.2 !important;
+
+  fill:
+    rgba(40,167,69,0.08);
+}
+
+/* ==================================
+   GENERIC UI
+================================== */
+
+button {
+
+  padding:
+    6px 12px;
+
+  font-size:
+    14px;
+
+  cursor:
+    pointer;
+}
+
+#pageIndicator {
+
+  margin:
+    0 10px;
+
+  font-size:
+    14px;
+}
+
+/* ==================================
+   PRINT MODE
+================================== */
+
+@media print {
+
+  #toolbar {
+    display: none;
+  }
+
+  .page {
+
+    box-shadow:
+      none;
+
+    padding:
+      0;
+  }
+}
+
+</style>
+
+</head>
+
+<body>
+
+<h2>eForm Viewer</h2>
+
+<!-- ==================================
+     TOOLBAR
+================================== -->
+
+<div id="toolbar">
+
+  <!-- ---------- load ---------- -->
+
+  <input
+    type="file"
+    id="fileInput"
+    accept=".eform"
+  >
+
+  <!-- ---------- save ---------- -->
+
+  <button id="saveBtn">
+    Save
+  </button>
+
+  <!-- ---------- roundtrip ---------- -->
+
+  <label
+    style="
+      display:flex;
+      align-items:center;
+      gap:6px;
+      font-size:14px;
+      user-select:none;
+    "
+  >
+    <input
+      type="checkbox"
+      id="roundtripCheckbox"
+    >
+
+    add roundtrip test data
+  </label>
+
+  <!-- ---------- signature ---------- -->
+
+  <input
+    type="file"
+    id="signatureInput"
+    accept=".svg"
+    style="display:none"
+  >
+
+  <button id="applySignatureBtn">
+    Apply Signature
+  </button>
+
+  <!-- ---------- navigation ---------- -->
+
+  <button id="prevPageBtn">
+    ◀
+  </button>
+
+  <span id="pageIndicator">
+    Page 0 / 0
+  </span>
+
+  <button id="nextPageBtn">
+    ▶
+  </button>
+
+</div>
+
+<!-- ==================================
+     VIEWER CONTAINER
+================================== -->
+
+<div id="container"></div>
+
+<!-- ==================================
+     SIGNATURE MODULE
+================================== -->
+
+<script type="module">
+
+import {
+
+  getViewerState,
+
+  commitAndRecompute
+
+}
+from "./web_viewer.js";
+
+import {
+
+  sanitizeSVG
+
+}
+from "../../libs/core/sanitize/sanitize_svg.js";
+
+import {
+
+  normalizeSignature
+
+}
+from "../../libs/core/normalize/normalize_signature.js";
+
+/* ==================================
+   DEBUG CONFIGURATION
+================================== */
+
+/**
+ * Conditional debug logger.
+ */
+function debug(...args)
+{
+  if (window.EFORM_DEBUG)
+  {
+    console.log(...args);
+  }
+}
+
+/* ==================================
+   DOM ELEMENTS
+================================== */
+
+const signatureInput =
+  document.getElementById(
+    "signatureInput"
+  );
+
+const applyBtn =
+  document.getElementById(
+    "applySignatureBtn"
+  );
+
+/* ==================================
+   OPEN FILE PICKER
+================================== */
+
+applyBtn.addEventListener(
+  "click",
+  () =>
+  {
+    signatureInput.click();
+  }
+);
+
+/* ==================================
+   APPLY SIGNATURE
+================================== */
+
+signatureInput.addEventListener(
+
+  "change",
+
+  async (e) =>
+  {
+    const file =
+      e.target.files?.[0];
+
+    if (!file)
+    {
+      return;
+    }
+
+    try
+    {
+      const text =
+        await file.text();
+
+      /* ------------------------------
+         SANITIZE + NORMALIZE
+
+         IMPORTANT:
+         Signature SVG remains a valid
+         standalone SVG document.
+      ------------------------------ */
+
+      const sanitizedSVG =
+        sanitizeSVG(
+          text
+        );
+
+      const cleanSignature =
+        normalizeSignature(
+          sanitizedSVG
+        );
+
+      if (!cleanSignature)
+      {
+        throw new Error(
+          "Invalid signature SVG."
+        );
+      }
+
+      const state =
+        getViewerState();
+
+      /* ------------------------------
+         RESOLVE SIGNATURE FIELD
+
+         IMPORTANT:
+         Canonical runtime split:
+
+         runtimeState = {
+           form,
+           ui
+         }
+      ------------------------------ */
+
+      const fields =
+        state.form
+          ?.schema
+          ?.fields || {};
+
+      const field =
+        Object.values(fields)
+          .find(
+            (f) =>
+              f.type ===
+              "signature"
+          );
+
+      if (!field)
+      {
+        alert(
+          "No signature field found."
+        );
+
+        return;
+      }
+
+      /* ------------------------------
+         COMMIT SIGNATURE
+      ------------------------------ */
+
+      await commitAndRecompute(
+        field.id,
+        {
+          type: "svg",
+          value: cleanSignature
+        }
+      );
+
+      focusField(field.id);
+
+      debug(
+        "[signature] applied",
+        field.id
+      );
+    }
+
+    catch (err)
+    {
+      console.error(
+        "[signature] failed",
+        err
+      );
+
+      alert(
+        "Failed to apply signature.\n\n" +
+        (err?.message || err)
+      );
+    }
+
+    finally
+    {
+      signatureInput.value =
+        "";
+    }
+  }
+);
+
+/* ==================================
+   FOCUS FIELD
+================================== */
+
+/**
+ * Focus rendered field safely.
+ */
+function focusField(
+  fieldId
+)
+{
+  const el =
+    document.querySelector(
+      `[data-eform-field="${fieldId}"]`
+    );
+
+  if (!el)
+  {
+    return;
+  }
+
+  el.scrollIntoView({
+
+    behavior:
+      "smooth",
+
+    block:
+      "center"
+  });
+
+  el.focus?.();
+
+  /* ----------------------------------
+     LEGACY CLICK ACTIVATION
+
+     IMPORTANT:
+     Signature workflow currently
+     relies on click activation.
+
+     Future runtime may replace this
+     with direct interaction APIs.
+  ---------------------------------- */
+
+  el.dispatchEvent(
+    new MouseEvent(
+      "click",
+      {
+        bubbles: true
+      }
+    )
+  );
+}
+
+</script>
+
+<!-- ==================================
+     MAIN VIEWER
+================================== -->
+
+<script
+  type="module"
+  src="./web_viewer.js">
+</script>
+
+</body>
+</html>

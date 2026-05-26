@@ -1,0 +1,12 @@
+{
+  "f1": "",
+  "f2": "",
+  "f3": "",
+  "f4": "",
+  "f5": 0,
+  "f6": 0,
+  "f8": {
+    "type": "svg",
+    "value": "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 300 100'><image x='0' y='0' width='300' height='100' href='data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 300 100%22%3E%3Crect width=%22300%22 height=%22100%22 fill=%22%23fee%22/%3E%3Ctext x=%2210%22 y=%2255%22 font-size=%2220%22 fill=%22red%22%3ENested data: SVG payload%3C/text%3E%3C/svg%3E'/></svg>"
+  }
+}

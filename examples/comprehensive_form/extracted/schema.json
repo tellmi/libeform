@@ -1,0 +1,246 @@
+{
+  "fields": {
+    "f1": {
+      "name": "firstname",
+      "type": "string",
+      "label": "First Name",
+      "maxLength": 40,
+      "semantic": "person.name"
+    },
+
+    "f2": {
+      "name": "lastname",
+      "type": "string",
+      "label": "Last Name",
+      "maxLength": 40,
+      "semantic": "person.familyName"
+    },
+
+    "f3": {
+      "name": "birthdate",
+      "type": "date",
+      "label": "Birth Date",
+      "semantic": "person.birthDate"
+    },
+
+    "f4": {
+      "name": "country",
+      "type": "selection",
+      "label": "Country",
+      "codeList": "std_iso3166",
+      "semantic": "address.country",
+      "options": [
+        "Germany",
+        "France",
+        "UK"
+      ],
+      "ui": {
+        "widget": "dropdown"
+      }
+    },
+
+    "f5": {
+      "name": "gender",
+      "type": "selection",
+      "label": "Gender",
+      "semantic": "person.gender",
+      "options": [
+        "female",
+        "male",
+        "diverse"
+      ],
+      "ui": {
+        "widget": "dropdown"
+      }
+    },
+
+    "f6": {
+      "name": "phone",
+      "type": "string",
+      "label": "Phone",
+      "format": "std_e164",
+      "semantic": "contact.phone"
+    },
+
+    "f7": {
+      "name": "email",
+      "type": "string",
+      "label": "Email",
+      "format": "email",
+      "semantic": "contact.email"
+    },
+
+    "f8": {
+      "name": "iban",
+      "type": "string",
+      "label": "IBAN",
+      "format": "std_iban",
+      "semantic": "payment.iban"
+    },
+
+    "f9": {
+      "name": "bic",
+      "type": "string",
+      "label": "BIC",
+      "format": "std_bic",
+      "maxLength": 11,
+      "semantic": "payment.bic"
+    },
+
+    "f10": {
+      "name": "shortnote",
+      "type": "string",
+      "label": "Short Note",
+      "maxLength": 100
+    },
+
+    "f11": {
+      "name": "additionalinformation",
+      "type": "string",
+      "label": "Additional Information",
+      "maxLength": 1000,
+      "ui": {
+        "multiline": true
+      }
+    },
+
+    "f12": {
+      "name": "signature",
+      "type": "signature",
+      "label": "Signature",
+      "format": "image/svg+xml"
+    },
+
+    "f13": {
+      "name": "article1",
+      "type": "number",
+      "label": "Article 1",
+      "format": "std_currency",
+      "semantic": "invoice.line1"
+    },
+
+    "f14": {
+      "name": "article2",
+      "type": "number",
+      "label": "Article 2",
+      "format": "std_currency",
+      "semantic": "invoice.line2"
+    },
+
+    "f15": {
+      "name": "netsum",
+      "type": "number",
+      "label": "Net Sum",
+      "format": "std_currency",
+      "semantic": "invoice.net",
+      "mode": "computed"
+    },
+
+    "f16": {
+      "name": "taxrate",
+      "type": "number",
+      "label": "Tax Rate (%)",
+      "semantic": "invoice.taxRate"
+    },
+
+    "f17": {
+      "name": "tax",
+      "type": "number",
+      "label": "Tax",
+      "format": "std_currency",
+      "semantic": "invoice.tax",
+      "mode": "computed"
+    },
+
+    "f18": {
+      "name": "grosssum",
+      "type": "number",
+      "label": "Gross Sum",
+      "format": "std_currency",
+      "semantic": "invoice.total",
+      "mode": "computed"
+    },
+
+    "f19": {
+      "name": "employmentstatus",
+      "type": "selection",
+      "label": "Employment Status",
+      "semantic": "person.employmentStatus",
+      "options": [
+        "employed",
+        "unemployed",
+        "self-employed"
+      ],
+      "ui": {
+        "widget": "dropdown"
+      }
+    },
+
+    "f20": {
+      "name": "ownbehalf",
+      "type": "boolean",
+      "label": "Acting on own behalf",
+      "ui": {
+        "widget": "checkbox"
+      }
+    },
+
+    "f21": {
+      "name": "contactpreference",
+      "type": "selection",
+      "label": "Contact Preference",
+      "semantic": "contact.preference",
+      "options": [
+        "email",
+        "phone",
+        "none"
+      ],
+      "ui": {
+        "widget": "radio"
+      }
+    },
+
+    "f22": {
+      "name": "satisfaction",
+      "type": "number",
+      "label": "Satisfaction",
+      "min": 0,
+      "max": 10,
+      "step": 1,
+      "ui": {
+        "widget": "slider"
+      }
+    },
+
+    "f23": {
+      "name": "risktolerance",
+      "type": "number",
+      "label": "Risk Tolerance",
+      "min": 1,
+      "max": 5,
+      "step": 1,
+      "ui": {
+        "widget": "slider"
+      }
+    },
+
+    "f24": {
+      "name": "confidence",
+      "type": "number",
+      "label": "Confidence",
+      "min": 1,
+      "max": 5,
+      "step": 1,
+      "ui": {
+        "widget": "slider"
+      }
+    },
+
+    "f25": {
+      "name": "averagescore",
+      "type": "number",
+      "label": "Average Score",
+      "mode": "computed"
+    }
+  }
+}

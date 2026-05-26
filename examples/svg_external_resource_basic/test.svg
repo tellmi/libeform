@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<svg xmlns="http://www.w3.org/2000/svg"
+     width="500"
+     height="200"
+     viewBox="0 0 500 200">
+
+  <text x="20"
+        y="40"
+        font-size="24"
+        font-family="sans-serif">
+    Malicious external resource demo
+  </text>
+
+  <image
+      href="https://we.love.hacking.ru/missing.png"
+      x="20"
+      y="60"
+      width="200"
+      height="100"/>
+  
+  
+  <a href="https://we.love.hacking.cn/">
+    <text x="20"
+          y="60"
+          font-size="28"
+          fill="blue"
+          text-decoration="underline">
+      Click malicious link!
+    </text>
+  </a>
+
+
+</svg>

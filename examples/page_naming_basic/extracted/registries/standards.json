@@ -1,0 +1,9 @@
+{
+  "standards": {
+    "std_iso3166": {
+      "system": "iso-3166-1-alpha-2",
+      "version": "2023",
+      "description": "ISO 3166-1 alpha-2 country codes"
+    }
+  }
+}

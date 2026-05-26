@@ -1,0 +1,11 @@
+{
+  "type": "eform",
+  "version": "1.0",
+  "layout": [
+    "../../evil.svg"
+  ],
+  "schema": "schema.json",
+  "data": "data.json",
+  "formulas": "formulas/formulas.json",
+  "standards": "registries/standards.json"
+}

@@ -1,0 +1,116 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg"
+     width="300"
+     height="300"
+     viewBox="0 0 300 300">
+
+  <defs>
+    <radialGradient id="faceGrad" cx="50%" cy="40%" r="60%">
+      <stop offset="0%" stop-color="#ff2222"/>
+      <stop offset="100%" stop-color="#990000"/>
+    </radialGradient>
+
+    <radialGradient id="eyeGlow" cx="50%" cy="50%" r="60%">
+      <stop offset="0%" stop-color="#ffff99"/>
+      <stop offset="70%" stop-color="#ffcc00"/>
+      <stop offset="100%" stop-color="#ff6600"/>
+    </radialGradient>
+
+    <linearGradient id="teethGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#fff8dd"/>
+      <stop offset="100%" stop-color="#ddc8aa"/>
+    </linearGradient>
+
+    <filter id="shadow">
+      <feDropShadow dx="0" dy="4" stdDeviation="4" flood-color="#000"/>
+    </filter>
+  </defs>
+
+  <!-- Background -->
+  <rect width="300" height="300" fill="#bb0000"/>
+
+  <!-- Face -->
+  <circle cx="150"
+          cy="150"
+          r="120"
+          fill="url(#faceGrad)"
+          stroke="#000"
+          stroke-width="8"
+          filter="url(#shadow)"/>
+
+  <!-- Eyes -->
+  <ellipse cx="105"
+           cy="120"
+           rx="42"
+           ry="24"
+           fill="url(#eyeGlow)"
+           transform="rotate(-18 105 120)"/>
+
+  <ellipse cx="195"
+           cy="120"
+           rx="42"
+           ry="24"
+           fill="url(#eyeGlow)"
+           transform="rotate(18 195 120)"/>
+
+  <!-- Eyebrows -->
+  <path d="M55 105 Q95 55 150 115"
+        fill="none"
+        stroke="#000"
+        stroke-width="16"
+        stroke-linecap="round"/>
+
+  <path d="M245 105 Q205 55 150 115"
+        fill="none"
+        stroke="#000"
+        stroke-width="16"
+        stroke-linecap="round"/>
+
+  <!-- Evil smile -->
+  <path d="M65 175
+           Q150 255 235 175
+           Q220 240 150 255
+           Q80 240 65 175 Z"
+        fill="#110000"
+        stroke="#000"
+        stroke-width="5"/>
+
+  <!-- Upper teeth -->
+  <g fill="url(#teethGrad)" stroke="#000" stroke-width="1">
+    <rect x="92" y="178" width="18" height="34" rx="4"/>
+    <rect x="112" y="182" width="20" height="36" rx="4"/>
+    <rect x="135" y="184" width="30" height="40" rx="5"/>
+    <rect x="168" y="182" width="20" height="36" rx="4"/>
+    <rect x="190" y="178" width="18" height="34" rx="4"/>
+  </g>
+
+  <!-- Lower teeth -->
+  <g fill="url(#teethGrad)" stroke="#000" stroke-width="1">
+    <rect x="105" y="228" width="14" height="24" rx="3"/>
+    <rect x="123" y="232" width="14" height="24" rx="3"/>
+    <rect x="141" y="234" width="18" height="26" rx="3"/>
+    <rect x="163" y="232" width="14" height="24" rx="3"/>
+    <rect x="181" y="228" width="14" height="24" rx="3"/>
+  </g>
+
+  <!-- Nose wrinkles -->
+  <path d="M138 145 Q150 132 162 145"
+        fill="none"
+        stroke="#550000"
+        stroke-width="4"
+        stroke-linecap="round"/>
+
+  <!-- Cheek shadows -->
+  <path d="M65 160 Q80 140 100 160"
+        fill="none"
+        stroke="#660000"
+        stroke-width="5"
+        opacity="0.5"/>
+
+  <path d="M200 160 Q220 140 235 160"
+        fill="none"
+        stroke="#660000"
+        stroke-width="5"
+        opacity="0.5"/>
+
+</svg>

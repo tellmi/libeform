@@ -1,0 +1,638 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<svg xmlns="http://www.w3.org/2000/svg"
+     viewBox="0 0 210 297">
+
+  <style>
+    .label {
+      font-size: 4px;
+      font-family: sans-serif;
+    }
+
+    .field {
+      fill: none;
+      stroke: black;
+      stroke-width: 0.3;
+    }
+
+    .computed {
+      fill: #f5f5f5;
+      stroke: black;
+      stroke-dasharray: 1 1;
+      stroke-width: 0.3;
+    }
+
+    .section {
+      font-size: 5px;
+      font-weight: bold;
+      font-family: sans-serif;
+    }
+
+    .title {
+      font-size: 5.5px;
+      font-weight: bold;
+      font-family: sans-serif;
+    }
+
+    .value {
+      font-family: sans-serif;
+      font-size: 4px;
+    }
+
+    .maxlength-helper {
+      font-family: sans-serif;
+      font-size: 4px;
+      fill: #888;
+    }
+
+    .slider-track {
+      stroke: black;
+      stroke-width: 0.5;
+    }
+
+    .slider-tick {
+      stroke: black;
+      stroke-width: 0.3;
+    }
+
+    .slider-thumb {
+      fill: white;
+      stroke: black;
+      stroke-width: 0.4;
+    }
+  </style>
+
+  <!-- Header -->
+
+  <g transform="translate(20,8) scale(0.08)">
+    <rect x="40"
+          y="40"
+          width="240"
+          height="240"
+          rx="32"
+          fill="#7fbf5f"
+          stroke="#e67600"
+          stroke-width="40"/>
+
+    <rect x="80"
+          y="80"
+          width="160"
+          height="40"
+          rx="20"
+          fill="#000"/>
+
+    <rect x="80"
+          y="140"
+          width="120"
+          height="40"
+          rx="20"
+          fill="#000"/>
+
+    <rect x="80"
+          y="200"
+          width="120"
+          height="40"
+          rx="20"
+          fill="#000"/>
+  </g>
+
+  <text x="110"
+        y="18"
+        text-anchor="middle"
+        class="title">
+    eForm Comprehensive Example Form
+  </text>
+
+  <!-- Articles -->
+
+  <text x="20"
+        y="42"
+        class="section">
+    Articles
+  </text>
+
+  <!-- f13 -->
+
+  <text x="20"
+        y="55"
+        class="label">
+    Article 1 (€)
+  </text>
+
+  <g data-eform-field="f13"
+     data-eform-type="number"
+     pointer-events="bounding-box">
+
+    <rect class="field"
+          x="80"
+          y="50"
+          width="60"
+          height="8"/>
+
+    <text x="82"
+          y="54"
+          class="value"></text>
+  </g>
+
+  <!-- f14 -->
+
+  <text x="20"
+        y="68"
+        class="label">
+    Article 2 (€)
+  </text>
+
+  <g data-eform-field="f14"
+     data-eform-type="number"
+     pointer-events="bounding-box">
+
+    <rect class="field"
+          x="80"
+          y="63"
+          width="60"
+          height="8"/>
+
+    <text x="82"
+          y="67"
+          class="value"></text>
+  </g>
+
+  <!-- f15 -->
+
+  <text x="20"
+        y="82"
+        class="label">
+    Net Sum (€)
+  </text>
+
+  <g data-eform-field="f15"
+     data-eform-type="number"
+     pointer-events="bounding-box">
+
+    <rect class="computed"
+          x="80"
+          y="77"
+          width="60"
+          height="8"/>
+
+    <text x="82"
+          y="81"
+          class="value"></text>
+  </g>
+
+  <!-- f16 -->
+
+  <text x="20"
+        y="95"
+        class="label">
+    Tax Rate (%)
+  </text>
+
+  <g data-eform-field="f16"
+     data-eform-type="number"
+     pointer-events="bounding-box">
+
+    <rect class="field"
+          x="80"
+          y="90"
+          width="40"
+          height="8"/>
+
+    <text x="82"
+          y="94"
+          class="value"></text>
+  </g>
+
+  <text x="125"
+        y="94"
+        class="label">
+    %
+  </text>
+
+  <!-- f17 -->
+
+  <text x="20"
+        y="108"
+        class="label">
+    Tax (€)
+  </text>
+
+  <g data-eform-field="f17"
+     data-eform-type="number"
+     pointer-events="bounding-box">
+
+    <rect class="computed"
+          x="80"
+          y="103"
+          width="60"
+          height="8"/>
+
+    <text x="82"
+          y="107"
+          class="value"></text>
+  </g>
+
+  <!-- f18 -->
+
+  <text x="20"
+        y="121"
+        class="label">
+    Gross Sum (€)
+  </text>
+
+  <g data-eform-field="f18"
+     data-eform-type="number"
+     pointer-events="bounding-box">
+
+    <rect class="computed"
+          x="80"
+          y="116"
+          width="60"
+          height="8"/>
+
+    <text x="82"
+          y="120"
+          class="value"></text>
+  </g>
+
+  <!-- Additional Information -->
+
+  <text x="20"
+        y="140"
+        class="section">
+    Additional Information
+  </text>
+
+  <!-- f19 -->
+
+  <text x="20"
+        y="153"
+        class="label">
+    Employment Status
+  </text>
+
+  <g data-eform-field="f19"
+     data-eform-type="selection"
+     pointer-events="bounding-box">
+
+    <rect class="field"
+          x="80"
+          y="148"
+          width="80"
+          height="8"/>
+
+    <text x="82"
+          y="152"
+          class="value"></text>
+  </g>
+
+  <!-- f20 -->
+
+  <g data-eform-field="f20"
+     data-eform-type="boolean"
+     pointer-events="bounding-box">
+
+    <rect class="field"
+          x="20"
+          y="162"
+          width="5"
+          height="5"/>
+  </g>
+
+  <text x="30"
+        y="166"
+        class="label">
+    I am acting on behalf of myself and not as an agent.
+  </text>
+
+  <!-- Preferences -->
+
+  <text x="20"
+        y="182"
+        class="section">
+    Preferences
+  </text>
+
+  <text x="20"
+        y="195"
+        class="label">
+    Contact Preference
+  </text>
+
+  <!-- f21 email -->
+
+  <g data-eform-field="f21"
+     data-eform-type="selection"
+     data-eform-value="email"
+     pointer-events="bounding-box">
+
+    <circle class="field"
+            cx="82.5"
+            cy="192.5"
+            r="2.5"/>
+  </g>
+
+  <text x="90"
+        y="194"
+        class="label">
+    Email
+  </text>
+
+  <!-- f21 phone -->
+
+  <g data-eform-field="f21"
+     data-eform-type="selection"
+     data-eform-value="phone"
+     pointer-events="bounding-box">
+
+    <circle class="field"
+            cx="122.5"
+            cy="192.5"
+            r="2.5"/>
+  </g>
+
+  <text x="130"
+        y="194"
+        class="label">
+    Phone
+  </text>
+
+  <!-- f21 none -->
+
+  <g data-eform-field="f21"
+     data-eform-type="selection"
+     data-eform-value="none"
+     pointer-events="bounding-box">
+
+    <circle class="field"
+            cx="162.5"
+            cy="192.5"
+            r="2.5"/>
+  </g>
+
+  <text x="170"
+        y="194"
+        class="label">
+    None
+  </text>
+
+  <!-- Assessment -->
+
+  <text x="20"
+        y="215"
+        class="section">
+    Assessment
+  </text>
+
+  <!-- f22 -->
+
+  <text x="20"
+        y="228"
+        class="label">
+    Satisfaction (0–10)
+  </text>
+
+  <g data-eform-field="f22"
+     data-eform-type="number"
+     pointer-events="bounding-box">
+
+    <line class="slider-track"
+          x1="80"
+          y1="227"
+          x2="180"
+          y2="227"/>
+
+    <!-- ticks -->
+
+    <line class="slider-tick"
+          x1="80"
+          y1="224"
+          x2="80"
+          y2="230"/>
+
+    <line class="slider-tick"
+          x1="90"
+          y1="224"
+          x2="90"
+          y2="230"/>
+
+    <line class="slider-tick"
+          x1="100"
+          y1="224"
+          x2="100"
+          y2="230"/>
+
+    <line class="slider-tick"
+          x1="110"
+          y1="224"
+          x2="110"
+          y2="230"/>
+
+    <line class="slider-tick"
+          x1="120"
+          y1="224"
+          x2="120"
+          y2="230"/>
+
+    <line class="slider-tick"
+          x1="130"
+          y1="224"
+          x2="130"
+          y2="230"/>
+
+    <line class="slider-tick"
+          x1="140"
+          y1="224"
+          x2="140"
+          y2="230"/>
+
+    <line class="slider-tick"
+          x1="150"
+          y1="224"
+          x2="150"
+          y2="230"/>
+
+    <line class="slider-tick"
+          x1="160"
+          y1="224"
+          x2="160"
+          y2="230"/>
+
+    <line class="slider-tick"
+          x1="170"
+          y1="224"
+          x2="170"
+          y2="230"/>
+
+    <line class="slider-tick"
+          x1="180"
+          y1="224"
+          x2="180"
+          y2="230"/>
+
+    <!-- thumb -->
+
+    <circle class="slider-thumb"
+            cx="80"
+            cy="227"
+            r="3"/>
+
+    <!-- value -->
+
+    <text x="185"
+          y="229"
+          class="value"></text>
+  </g>
+
+  <!-- f23 -->
+
+  <text x="20"
+        y="241"
+        class="label">
+    Risk Tolerance (1–5)
+  </text>
+
+  <g data-eform-field="f23"
+     data-eform-type="number"
+     pointer-events="bounding-box">
+
+    <line class="slider-track"
+          x1="80"
+          y1="240"
+          x2="180"
+          y2="240"/>
+
+    <!-- ticks -->
+
+    <line class="slider-tick"
+          x1="80"
+          y1="237"
+          x2="80"
+          y2="243"/>
+
+    <line class="slider-tick"
+          x1="105"
+          y1="237"
+          x2="105"
+          y2="243"/>
+
+    <line class="slider-tick"
+          x1="130"
+          y1="237"
+          x2="130"
+          y2="243"/>
+
+    <line class="slider-tick"
+          x1="155"
+          y1="237"
+          x2="155"
+          y2="243"/>
+
+    <line class="slider-tick"
+          x1="180"
+          y1="237"
+          x2="180"
+          y2="243"/>
+
+    <!-- thumb -->
+
+    <circle class="slider-thumb"
+            cx="80"
+            cy="240"
+            r="3"/>
+
+    <!-- value -->
+
+    <text x="185"
+          y="242"
+          class="value"></text>
+  </g>
+
+  <!-- f24 -->
+
+  <text x="20"
+        y="254"
+        class="label">
+    Confidence (1–5)
+  </text>
+
+  <g data-eform-field="f24"
+     data-eform-type="number"
+     pointer-events="bounding-box">
+
+    <line class="slider-track"
+          x1="80"
+          y1="253"
+          x2="180"
+          y2="253"/>
+
+    <!-- ticks -->
+
+    <line class="slider-tick"
+          x1="80"
+          y1="250"
+          x2="80"
+          y2="256"/>
+
+    <line class="slider-tick"
+          x1="105"
+          y1="250"
+          x2="105"
+          y2="256"/>
+
+    <line class="slider-tick"
+          x1="130"
+          y1="250"
+          x2="130"
+          y2="256"/>
+
+    <line class="slider-tick"
+          x1="155"
+          y1="250"
+          x2="155"
+          y2="256"/>
+
+    <line class="slider-tick"
+          x1="180"
+          y1="250"
+          x2="180"
+          y2="256"/>
+
+    <!-- thumb -->
+
+    <circle class="slider-thumb"
+            cx="80"
+            cy="253"
+            r="3"/>
+
+    <!-- value -->
+
+    <text x="185"
+          y="255"
+          class="value"></text>
+  </g>
+
+  <!-- f25 -->
+
+  <text x="20"
+        y="270"
+        class="label">
+    Average Score
+  </text>
+
+  <g data-eform-field="f25"
+     data-eform-type="number"
+     pointer-events="bounding-box">
+
+    <rect class="computed"
+          x="80"
+          y="265"
+          width="60"
+          height="8"/>
+
+    <text x="82"
+          y="269"
+          class="value"></text>
+  </g>
+
+</svg>

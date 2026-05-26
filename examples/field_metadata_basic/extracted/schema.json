@@ -1,0 +1,61 @@
+{
+  "fields": {
+    "f1": {
+      "name": "firstname",
+      "type": "name",
+      "label": "First name",
+      "maxLength": 40,
+      "semantic": "person.firstName"
+    },
+    "f2": {
+      "name": "lastname",
+      "type": "string",
+      "label": "Last name",
+      "maxLength": 0,
+      "semantic": "person.lastName"
+    },
+    "f3": {
+      "name": "birthdate",
+      "type": "date",
+      "label": "Birth date",
+      "maxLength": 40,
+      "semantic": "person.birthDate"
+    },
+    "f4": {
+      "name": "birthcountry",
+      "type": "selection",
+      "label": "Birth country",
+      "codeList": "std_iso3166",
+      "codeFormat": "alpha-2",
+      "semantic": "person.birthCountry"
+    },
+    "f5": {
+        "name": "income",
+        "type": "number",
+        "label": "Income",
+        "precision": 1.5,
+        "semantic": "finance.income"
+    },
+    "f6": {
+        "name": "expenses",
+        "type": "number",
+        "label": "Expenses",
+        "precision": 0,
+        "semantic": "finance.expenses"
+    },
+    "f7": {
+      "name": "profit",
+      "type": "number",
+      "label": "Profit",
+      "precision": 2,
+      "semantic": "finance.profit",
+      "mode": "computed"
+    },
+    "f8": {
+      "name": "signature",
+      "type": "signature",
+      "label": "Signature",
+      "format": "image/svg+xml"
+    }
+  }
+}

@@ -1,0 +1,12 @@
+{
+  "f1": "",
+  "f2": "",
+  "f3": "",
+  "f4": "",
+  "f5": 0,
+  "f6": 0,
+  "f8": {
+    "type": "svg",
+    "value": "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 400 120'><style>@font-face { font-family: demo; src: url('https://www.we.love.hacking.cn.com/signature-font.woff2'); }</style><rect x='0' y='0' width='400' height='120' fill='none' stroke='#888' stroke-dasharray='6 4'/><text x='20' y='35' font-family='demo, sans-serif' font-size='16'>Waiting for signature...</text></svg>"
+  }
+}

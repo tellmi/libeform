@@ -1,0 +1,49 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<svg xmlns="http://www.w3.org/2000/svg"
+     width="500"
+     height="220">
+
+  <!-- javascript: URL injection -->
+
+  <a href="javascript:window.location='https://www.hello.world.com'">
+
+    <rect x="20"
+          y="20"
+          width="320"
+          height="60"
+          fill="#cce"/>
+
+    <text x="40"
+          y="58"
+          font-size="22"
+          font-family="sans-serif">
+      Click javascript: payload
+    </text>
+
+  </a>
+
+  <!-- CSS url(...) injection -->
+
+  <style>
+    .cssPayload {
+      cursor: url('https://www.hello.world.com/cursor.cur'), auto;
+    }
+  </style>
+
+  <rect class="cssPayload"
+        x="20"
+        y="120"
+        width="320"
+        height="60"
+        fill="#ecc"
+        stroke="black"/>
+
+  <text x="40"
+        y="158"
+        font-size="22"
+        font-family="sans-serif">
+    Hover CSS payload
+  </text>
+
+</svg>
