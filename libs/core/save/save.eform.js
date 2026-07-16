@@ -278,11 +278,11 @@ export async function saveEForm(
      on this exact structure.
   ---------------------------------- */
 
-  const embeddedPayload =
+const embeddedPayload =
 `
-<!-- eform-container
+<!-- eform-container:start -->
 ${payload}
--->
+<!-- eform-container:end -->
 `;
 
   const closingTag =
@@ -484,8 +484,8 @@ async function writeExportArtifacts(
       )
     );
   }
-}
   ---------------------------------- */
+}
 
 /* ==================================
    PREVIEW SVG
@@ -782,7 +782,10 @@ async function buildPreviewSVG(
     "[saveEForm] preview serialized"
   );
 
-  return svgText;
+  return (
+    '<?xml version="1.0" encoding="UTF-8"?>\n' +
+    svgText
+  );
 }
 
 /* ==================================

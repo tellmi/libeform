@@ -26,7 +26,12 @@
       "label": "Birth country",
       "codeList": "std_iso3166",
       "codeFormat": "alpha-2",
-      "semantic": "person.birthCountry"
+      "semantic": "person.birthCountry",
+      "options": [
+        "DE",
+        "FR",
+        "GB"
+      ]
     },
     "f5": {
       "name": "income",

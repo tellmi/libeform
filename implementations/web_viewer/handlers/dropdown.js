@@ -1,4 +1,4 @@
-// implementations/web_viewer/handlers/dropdown.js
+ // implementations/web_viewer/handlers/dropdown.js
 
 /**
  * Dropdown interaction handler.
@@ -490,7 +490,7 @@ export async function handleDropdown(
          BLUR HANDLING
       ------------------------------ */
 
-      select.addEventListener(
+     select.addEventListener(
         "blur",
         async () =>
         {

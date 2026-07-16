@@ -1,0 +1,256 @@
+page: 1
+
+source:
+  type: pdf-import
+  source_artifact: layout_page1_structured.svg
+  form_id: F145
+
+groups:
+
+  - id: header
+
+  - id: guardian-data
+
+  - id: court-data
+
+  - id: ward-data
+
+  - id: introduction
+
+  - id: section-a
+    children:
+      - question-1
+      - question-2
+      - question-3
+
+fields:
+
+  - id: f1
+    group: guardian-data
+    label: Vorname/Name d. Betreuers/Vormunds/Pflegers
+    semantic_name: guardian_name
+    type: text
+
+    geometry:
+      type: rectangle
+      x: 71.76
+      y: 43.80
+      width: 268.68
+      height: 16.92
+
+  - id: f2
+    group: guardian-data
+    label: Straße/Nr.
+    semantic_name: guardian_street
+    type: text
+
+    geometry:
+      type: rectangle
+      x: 71.76
+      y: 71.76
+      width: 268.68
+      height: 16.92
+
+  - id: f3
+    group: guardian-data
+    label: PLZ, Ort
+    semantic_name: guardian_city
+    type: text
+
+    geometry:
+      type: rectangle
+      x: 71.76
+      y: 100.08
+      width: 268.68
+      height: 16.92
+
+  - id: f4
+    group: guardian-data
+    label: Telefon-Nr.
+    semantic_name: guardian_phone
+    type: text
+
+    geometry:
+      type: rectangle
+      x: 460.80
+      y: 71.76
+      width: 93.36
+      height: 16.92
+
+  - id: f5
+    group: guardian-data
+    label: Datum
+    semantic_name: report_date
+    type: date
+
+    geometry:
+      type: rectangle
+      x: 460.80
+      y: 100.08
+      width: 93.36
+      height: 16.92
+
+  - id: f6
+    group: court-data
+    label: Amtsgericht
+    semantic_name: court_name
+    type: text
+
+    geometry:
+      type: rectangle
+      x: 124.65
+      y: 157.65
+      width: 149.87
+      height: 18.71
+
+  - id: f7
+    group: ward-data
+    label: Name und Vorname d. Betreuten/Mündels/Pfleglings
+    semantic_name: ward_name
+    type: text
+
+    geometry:
+      type: rectangle
+      x: 70.43
+      y: 180.05
+      width: 204.09
+      height: 18.71
+
+  - id: f8
+    group: ward-data
+    label: geb. am
+    semantic_name: date_of_birth
+    type: date
+
+    geometry:
+      type: rectangle
+      x: 70.43
+      y: 202.16
+      width: 204.09
+      height: 18.71
+
+  - id: f9
+    group: ward-data
+    label: Aktenzeichen
+    semantic_name: case_reference
+    type: text
+
+    geometry:
+      type: rectangle
+      x: 343.69
+      y: 176.35
+      width: 196.21
+      height: 17.01
+
+  - id: f10
+    group: ward-data
+    label: Aktenzeichen Zusatzfeld
+    semantic_name: case_reference_extension
+    type: text
+
+    geometry:
+      type: rectangle
+      x: 385.25
+      y: 194.74
+      width: 154.88
+      height: 15.86
+
+  - id: f11
+    group: ward-data
+    label: Zusatzfeld
+    semantic_name: ward_additional_data
+    type: text
+
+    geometry:
+      type: rectangle
+      x: 406.45
+      y: 219.16
+      width: 124.81
+      height: 17.01
+
+  - id: f12
+    group: question-1
+    label: Wie war die gesundheitliche Entwicklung seit dem letzten Bericht?
+    semantic_name: health_development
+    type: textarea
+
+    geometry:
+      type: rectangle
+      x: 66.72
+      y: 353.40
+      width: 486.00
+      height: 170.76
+
+  - id: f13
+    group: question-2
+    label: Straße
+    semantic_name: residence_street
+    type: text
+
+    geometry:
+      type: rectangle
+      x: 92.16
+      y: 542.88
+      width: 239.64
+      height: 16.92
+
+  - id: f14
+    group: question-2
+    label: PLZ, Ort
+    semantic_name: residence_city
+    type: text
+
+    geometry:
+      type: rectangle
+      x: 336.00
+      y: 542.88
+      width: 210.72
+      height: 16.92
+
+  # f15 - f23
+  # derzeit noch unbekannte Checkbox-/Radiobuttongruppe
+  # Geometrie bereits vorhanden, Beschriftungen müssen
+  # aus dem SVG-Textbestand ermittelt werden
+
+  - id: f15
+    group: question-2
+    type: checkbox
+
+    geometry:
+      type: rectangle
+      x: 174.48
+      y: 582.12
+      width: 8.76
+      height: 8.76
+
+  - id: f16
+    group: question-2
+    type: checkbox
+
+    geometry:
+      type: rectangle
+      x: 199.20
+      y: 582.12
+      width: 8.76
+      height: 8.76
+
+  ...
+
+  - id: f29
+    group: question-3
+    type: text
+
+    geometry:
+      type: rectangle
+      x: 89.40
+      y: 736.92
+      width: 457.32
+      height: 16.92
+
+static_elements:
+  # noch aus SVG-Texten und Linien zu extrahieren
+
+status:
+  fields_extracted: true
+  labels_complete: false
+  static_elements_complete: false

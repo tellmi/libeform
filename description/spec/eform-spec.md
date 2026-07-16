@@ -13,7 +13,7 @@ eForm is an open document format for interactive digital forms.
 The format combines:
 
 - a stable visual representation (SVG)
-- structured data (JSON or profile-defined alternatives)
+- structured data (JSON)
 - a machine-readable schema (JSON)
 
 An eForm represents the digital equivalent of a paper form.
@@ -355,6 +355,7 @@ The schema defines:
 - modes
 - validation hints
 - semantic meaning
+- standard references
 
 The schema is the authoritative definition of fields.
 
@@ -489,11 +490,20 @@ Computed values override stored data.
 
 # 4.7 Registries (Optional)
 
-Registries provide reusable references:
+Registries provide reusable definitions referenced by eForm resources.
 
-- code lists
-- formats
-- standards
+Standard references are defined in:
+
+```text
+registries/standards.json
+```
+
+Implementations MAY use registry metadata for:
+
+- validation
+- formatting
+- user interface hints
+- interoperability
 
 Registry resolution MUST be optional and failure-safe.
 
@@ -712,10 +722,11 @@ Implementations MUST:
 6. unzip container
 7. load manifest
 8. load schema and data
-9. evaluate formulas
-10. resolve scopes
-11. bind fields to layout
-12. render output
+9. resolve standard references (optional)
+10. evaluate formulas
+11. resolve scopes
+12. bind fields to layout
+13. render output
 ```
 
 Processing MUST be deterministic.
@@ -843,3 +854,37 @@ Outcome:
 
 - Import valid forms safely
 - Generate a sanitization report when modifications occur
+
+## Conformance Testing
+
+libeform provides an official regression test suite.
+
+The test suite consists of deliberately manipulated eForm containers that verify:
+
+- container validation
+- sanitization behavior
+- schema/layout alignment
+- metadata validation
+- formula validation
+- reporting behavior
+
+Implementations are encouraged to execute the official test suite before release.
+
+The test suite is maintained separately from this specification.
+
+## Reporting
+
+Implementations may expose findings through one or more reporting mechanisms.
+
+The reference implementation uses:
+
+- Container Validation Reporter
+- Sanitization Reporter
+- Form Validation Reporter
+
+These reporters may be presented individually or aggregated into a unified report dialog.
+
+
+Reference:
+
+test_suite.md

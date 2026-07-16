@@ -37,7 +37,7 @@
 import {
   sanitizeSVG
 }
-from "../../../libs/core/sanitize/sanitize_svg.js";
+from "../../libs/core/sanitize/sanitize_svg.js";
 
 /* ==================================
    SVG GEOMETRY
@@ -46,7 +46,7 @@ from "../../../libs/core/sanitize/sanitize_svg.js";
 import {
   getBBoxSafe
 }
-from "../../../libs/render/svg/getBBoxSafe.js";
+from "../../libs/render/svg/getBBoxSafe.js";
 
 /* ==================================
    DEBUG CONFIGURATION

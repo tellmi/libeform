@@ -347,22 +347,49 @@ function collectLayoutFields(
       const source =
         `page${index + 1}.svg`;
 
-      const matches =
-        svg.matchAll(
-          /data-eform-field="([^"]+)"/g
-        );
+      const fieldRegex =
+        /<g\b([^>]*?)data-eform-field="([^"]+)"([^>]*?)>/g;
 
-      for (
-        const match
-        of matches
+      let match;
+
+      while (
+        (
+          match =
+            fieldRegex.exec(
+              svg
+            )
+        ) !== null
       )
       {
+        const attributes =
+          `${match[1]} ${match[3]}`;
+
+        const typeMatch =
+          /data-eform-type="([^"]+)"/
+            .exec(
+              attributes
+            );
+
+        const valueMatch =
+          /data-eform-value="([^"]+)"/
+            .exec(
+              attributes
+            );
+
         fields.push({
 
           field:
-            match[1],
+            match[2],
 
-          source
+          source,
+
+          type:
+            typeMatch?.[1] ||
+            null,
+
+          value:
+            valueMatch?.[1] ||
+            null
         });
       }
     }
@@ -418,11 +445,8 @@ function validateDuplicateSvgFields(
   reporter
 )
 {
-  const seen =
-    new Set();
-
-  const reported =
-    new Set();
+  const groups =
+    new Map();
 
   for (
     const entry
@@ -432,42 +456,102 @@ function validateDuplicateSvgFields(
     const key =
       `${entry.source}:${entry.field}`;
 
+    if (!groups.has(key))
+    {
+      groups.set(
+        key,
+        []
+      );
+    }
+
+    groups
+      .get(key)
+      .push(entry);
+  }
+
+  for (
+    const [
+      key,
+      entries
+    ]
+    of groups
+  )
+  {
     if (
-      seen.has(key)
+      entries.length <= 1
     )
     {
-      if (
-        reported.has(key)
-      )
-      {
-        continue;
-      }
-
-      reporter.addIssue({
-
-        category:
-          "duplicate-svg-field",
-
-        source:
-          entry.source,
-
-        field:
-          entry.field,
-
-        message:
-          "Field rendered multiple times in layout"
-      });
-
-      reported.add(
-        key
-      );
-
       continue;
     }
 
-    seen.add(
-      key
-    );
+    /* --------------------------
+       RADIO GROUP EXCEPTION
+
+       Multiple SVG instances of a
+       selection field are allowed
+       when each instance represents
+       a unique selectable value.
+
+       Example:
+
+         f21/email
+         f21/phone
+         f21/none
+    -------------------------- */
+
+    const allSelections =
+      entries.every(
+        (e) =>
+          e.type ===
+          "selection"
+      );
+
+    const allValuesPresent =
+      entries.every(
+        (e) =>
+          typeof e.value ===
+            "string" &&
+          e.value.length > 0
+      );
+
+    const uniqueValues =
+      new Set(
+        entries.map(
+          (e) => e.value
+        )
+      );
+
+    if (
+      allSelections &&
+      allValuesPresent &&
+      uniqueValues.size ===
+        entries.length
+    )
+    {
+      continue;
+    }
+
+    /* --------------------------
+       TRUE DUPLICATE
+    -------------------------- */
+
+    const first =
+      entries[0];
+
+    reporter.addIssue({
+
+      category:
+        "duplicate-svg-field",
+
+      source:
+        first.source,
+
+      field:
+        first.field,
+
+      message:
+        "Field rendered multiple times in layout"
+    });
   }
 }
 

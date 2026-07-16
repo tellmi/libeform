@@ -291,20 +291,14 @@ export async function handleText(
 
         "sans-serif";
 
-      const baseFontSize =
-        parseFloat(
-          valueStyle?.fontSize ||
-          "14"
-        );
-
-      const editorScale =
-
-        multiline
-          ? 5.2
-          : 5.2;
-
-      input.style.fontSize =
-        `${baseFontSize * editorScale}px`;
+      /*
+       * IMPORTANT:
+       * Font size is controlled by
+       * viewer CSS (.eform-editor).
+       *
+       * Do NOT derive editor size
+       * from SVG typography.
+       */
 
       input.style.fontWeight =
 

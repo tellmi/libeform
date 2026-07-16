@@ -160,8 +160,6 @@ export async function saveViewer(
   const exportArtifacts =
     form.exportArtifacts || {
 
-      previewSVG: "",
-
       pages: [],
 
       thumbnails: {},

@@ -120,7 +120,8 @@ export function resolveFieldRuntime(
   const {
     group,
     field,
-    textNode
+    textNode,
+    geometryNode
   } = runtime;
 
   if (!group || !field)

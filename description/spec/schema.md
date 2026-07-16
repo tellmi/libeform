@@ -25,6 +25,7 @@ It describes:
 - field types
 - field modes
 - validation hints
+- standard references
 - semantic references
 - group structures
 - optional UI hints
@@ -80,8 +81,7 @@ Supported properties:
 | maxLength | expected maximum length |
 | required | indicates mandatory field |
 | pattern | optional validation pattern |
-| codeList | reference to value list |
-| format | semantic format hint |
+| standard | reference to a standard registry entry |
 | semantic | semantic reference |
 | options | allowed values for selection fields |
 | ui | optional UI hints |
@@ -204,8 +204,13 @@ Represents one selected value from a defined set.
 
 Rules:
 
-- values MUST match schema-defined options or code list entries
+- values MUST match either:
+  - the schema-defined `options`, or
+  - the entries defined by the referenced `standard`
 - layout MUST NOT introduce additional values
+- selection fields MUST define exactly one of:
+  - `options`
+  - `standard`
 
 ---
 
@@ -290,9 +295,9 @@ Rules:
 
 ---
 
-# 7. Format Hints
+# 7. Standard References
 
-Format hints describe expected semantic content.
+A field MAY reference an externally defined standard using the `standard` property.
 
 Example:
 
@@ -300,83 +305,43 @@ Example:
 {
   "f7": {
     "type": "string",
-    "format": "email"
+    "standard": "std_email"
   }
 }
 ```
 
-Examples:
+Example standard identifiers:
 
 ```text
-email
-phone
-postalCode
-iban
-url
-countryCode
-dateISO
-currency
+std_email
+std_e164
+std_iban
+std_bic
+std_iso3166
+std_iso4217
 ```
 
----
+Standard identifiers reference entries in:
 
-## 7.1 Format Rules
-
-Rules:
-
-- format hints are optional
-- format hints MUST NOT alter stored values
-- format hints MUST NOT enforce validation
-- unknown formats MUST be ignored
-
----
-
-## 7.2 Registry-Based Formats
-
-Formats MAY reference registry definitions.
-
-Example:
-
-```json
-{
-  "amount": {
-    "type": "number",
-    "format": "std_currency"
-  }
-}
+```text
+registries/standards.json
 ```
 
 Rules:
 
-- registry resolution is optional
-- resolution failure MUST NOT break processing
-
+- standard references are optional
+- referenced standards MUST identify an existing registry entry
+- implementations MUST ignore unknown standards safely
+- failure to resolve a standard MUST NOT terminate processing
+- implementations MAY resolve standards through registries
+- implementations MAY use registry metadata for:
+  - validation
+  - formatting
+  - user interface hints
+  - interoperability
 ---
 
-# 8. Registry References
-
-Fields MAY reference code lists.
-
-Example:
-
-```json
-{
-  "country": {
-    "type": "selection",
-    "codeList": "std_iso3166"
-  }
-}
-```
-
-Rules:
-
-- referenced registries SHOULD exist if used
-- implementations MAY resolve registries externally
-- resolution failure MUST NOT break processing
-
----
-
-# 9. Semantic Property
+# 8. Semantic Property
 
 The semantic property provides external semantic meaning.
 
@@ -390,6 +355,7 @@ Example:
   }
 }
 ```
+For maximum interoperability, semantic names SHOULD be English and use lower_snake_case.
 
 Rules:
 
@@ -399,7 +365,7 @@ Rules:
 
 ---
 
-# 10. Field Identifiers
+# 9. Field Identifiers
 
 Field identifiers:
 
@@ -427,7 +393,7 @@ Rules:
 
 ---
 
-# 11. Field Modes
+# 10. Field Modes
 
 Each field MUST operate in exactly one mode.
 
@@ -441,7 +407,7 @@ computed
 
 ---
 
-## 11.1 input
+## 10.1 input
 
 Rules:
 
@@ -451,7 +417,7 @@ Rules:
 
 ---
 
-## 11.2 constant
+## 10.2 constant
 
 Rules:
 
@@ -462,7 +428,7 @@ Rules:
 
 ---
 
-## 11.3 computed
+## 10.3 computed
 
 Rules:
 
@@ -475,7 +441,7 @@ Rules:
 
 ---
 
-## 11.4 Mode Rules
+## 10.4 Mode Rules
 
 Rules:
 
@@ -488,7 +454,7 @@ Rules:
 
 ---
 
-# 12. Repeating Groups
+# 11. Repeating Groups
 
 Schemas MAY define repeating groups.
 
@@ -523,7 +489,7 @@ Rules:
 
 ---
 
-# 13. Field Scope
+# 12. Field Scope
 
 Field values are resolved by scope.
 
@@ -548,7 +514,7 @@ A field instance is defined as:
 
 ---
 
-# 14. Field Consistency
+# 13. Field Consistency
 
 All occurrences of a field within the same scope MUST represent identical values.
 
@@ -559,7 +525,7 @@ Rules:
 
 ---
 
-# 15. Data Mapping
+# 14. Data Mapping
 
 Canonical data is stored in:
 
@@ -589,7 +555,7 @@ Rules:
 
 ---
 
-# 16. Field Anchor Mapping
+# 15. Field Anchor Mapping
 
 Field mapping is defined using:
 
@@ -611,7 +577,7 @@ Rules:
 
 ---
 
-# 17. Layout Metadata Interaction
+# 16. Layout Metadata Interaction
 
 Layout files MAY contain metadata.
 
@@ -631,12 +597,12 @@ Rules:
 
 ---
 
-# 18. Selection Fields
+# 17. Selection Fields
 
-Selection fields MUST define either:
+Selection fields MUST define exactly one of:
 
-- `options`
-- or `codeList`
+- options
+- standard
 
 Example:
 
@@ -661,7 +627,7 @@ Rules:
 
 ---
 
-# 19. Determinism Requirement
+# 18. Determinism Requirement
 
 Given identical:
 
@@ -680,7 +646,7 @@ Implementation-specific interpretation is not allowed for:
 
 ---
 
-# 20. Forward Compatibility
+# 19. Forward Compatibility
 
 Implementations MUST:
 
@@ -691,7 +657,7 @@ Implementations MUST:
 
 ---
 
-# 21. Backward Compatibility
+# 20. Backward Compatibility
 
 Backward-compatible changes include:
 
@@ -707,7 +673,7 @@ Non-backward-compatible changes include:
 
 ---
 
-# 22. Security Requirements
+# 21. Security Requirements
 
 Schema content MUST be treated as untrusted input.
 
@@ -722,7 +688,7 @@ Schemas are declarative only.
 
 ---
 
-# 23. Processing Constraints
+# 22. Processing Constraints
 
 Implementations SHOULD limit:
 
@@ -736,7 +702,7 @@ Limits MUST fail safely and deterministically.
 
 ---
 
-# 24. Canonical Behavior
+# 23. Canonical Behavior
 
 The canonical behavior of schemas is:
 

@@ -1,3 +1,4 @@
+```bash
 #!/bin/bash
 
 # ==================================================
@@ -34,6 +35,18 @@ debug()
     echo "[DEBUG] $@"
   fi
 }
+
+# ==================================================
+# ZIP CONFIGURATION
+# ==================================================
+
+ALLOW_COMPRESSION=false
+
+if [ "$ALLOW_COMPRESSION" = true ]; then
+  ZIP_ARGS="-X -q"
+else
+  ZIP_ARGS="-X -q -0"
+fi
 
 # ==================================================
 # PROJECT ROOT
@@ -77,6 +90,26 @@ fi
 
 cd extracted
 
+EXPECTED_MIMETYPE="application/eform+zip"
+
+if [ ! -f "mimetype" ]; then
+
+  echo -n "$EXPECTED_MIMETYPE" > mimetype
+
+  debug "Created missing mimetype file"
+
+fi
+
+ACTUAL_MIMETYPE=$(cat mimetype)
+
+if [ "$ACTUAL_MIMETYPE" != "$EXPECTED_MIMETYPE" ]; then
+
+  echo "Error: invalid mimetype."
+
+  exit 1
+
+fi
+
 REQUIRED_FILES=(
   "manifest.json"
   "schema.json"
@@ -95,6 +128,42 @@ done
 if [ ! -d "layout" ]; then
   echo "Error: layout/ directory missing."
   exit 1
+fi
+
+if [ ! -f "layout/page1.svg" ]; then
+
+  echo "Error: missing layout/page1.svg"
+
+  exit 1
+
+fi
+
+find layout -type f | while read -r PAGE; do
+
+  BASENAME=$(basename "$PAGE")
+
+  if ! echo "$BASENAME" \
+      | grep -Eq '^page[1-9][0-9]*\.svg$'
+  then
+
+    echo "Error: invalid page filename: $BASENAME"
+
+    exit 1
+
+  fi
+
+done
+
+if [ -d "formulas" ]; then
+
+  if [ ! -f "formulas/formulas.json" ]; then
+
+    echo "Error: formulas/ exists but formulas.json is missing."
+
+    exit 1
+
+  fi
+
 fi
 
 debug "Required container structure validated"
@@ -299,9 +368,11 @@ echo "Creating ZIP..."
 
 cd extracted
 
-zip -X -q -0 "../$TMP_ZIP" mimetype 2>/dev/null || true
+zip $ZIP_ARGS "../$TMP_ZIP" mimetype
 
-find . -type f ! -name "mimetype" | sort | zip -X -q "../$TMP_ZIP" -@
+find . -type f ! -name "mimetype" \
+| sort \
+| zip $ZIP_ARGS "../$TMP_ZIP" -@
 
 cd ..
 
@@ -347,7 +418,6 @@ END="<!-- eform-container:end -->"
 ) > "$OUTPUT"
 
 rm preview_tmp.svg
-rm "$TMP_ZIP"
 
 # ==================================================
 # VALIDATE EMBEDDED CONTAINER
@@ -376,6 +446,7 @@ if ! unzip -t "$TMP_TEST" >/dev/null 2>&1; then
 fi
 
 rm -f "$TMP_TEST"
+rm -f "$TMP_ZIP"
 
 debug "Integrity validation successful"
 
@@ -388,3 +459,4 @@ echo "Created:"
 echo "$FORM_DIR/$OUTPUT"
 echo
 echo "✅ eForm created (preview auto-generated, deterministic, spec-aligned)"
+```

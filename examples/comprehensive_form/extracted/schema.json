@@ -30,9 +30,9 @@
       "codeList": "std_iso3166",
       "semantic": "address.country",
       "options": [
-        "Germany",
-        "France",
-        "UK"
+        "DE",
+        "FR",
+        "GB"
       ],
       "ui": {
         "widget": "dropdown"

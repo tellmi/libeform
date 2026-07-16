@@ -91,6 +91,12 @@ import {
 from "../../libs/core/pipeline/pipeline.js";
 
 /* ==================================
+   REPORTER DIALOG
+================================== */
+
+import "./ui/reporterDialog.js";
+
+/* ==================================
    RUNTIME
 ================================== */
 
@@ -300,10 +306,10 @@ async function loadForm(
         }
       );
 
-    if (!result?.state)
+    if (!result)
     {
       throw new Error(
-        "Pipeline returned no state."
+        "Pipeline returned no result."
       );
     }
 
@@ -322,6 +328,97 @@ async function loadForm(
         "[viewer] pipeline errors",
         ctx.errors
       );
+    }
+
+    /* ------------------------------
+       DIAGNOSTICS
+
+       IMPORTANT:
+       Validation reports take
+       precedence over sanitization.
+
+       Rejected forms stop here.
+
+       Sanitized forms continue
+       loading after reporting.
+    ------------------------------ */
+
+    if (
+      ctx?.containerValidationReporter
+        ?.hasIssues?.()
+    )
+    {
+      window.EFORM_REPORTER_UI
+        ?.showReport({
+
+          title:
+            "Container Validation Report",
+
+          fileName:
+            file.name,
+
+          report:
+            ctx
+              .containerValidationReporter
+              .toJSON()
+        });
+
+      return;
+    }
+
+    if (
+      ctx?.formValidationReporter
+        ?.hasIssues?.()
+    )
+    {
+      window.EFORM_REPORTER_UI
+        ?.showReport({
+
+          title:
+            "Form Validation Report",
+
+          fileName:
+            file.name,
+
+          report:
+            ctx
+              .formValidationReporter
+              .toJSON()
+        });
+
+      return;
+    }
+
+    const sanitizationReport =
+      ctx?.sanitizationReporter
+        ?.toJSON?.();
+
+    if (
+      sanitizationReport &&
+      sanitizationReport.issueCount > 0
+    )
+    {
+      window.EFORM_REPORTER_UI
+        ?.showReport({
+
+          title:
+            "Sanitization Report",
+
+          fileName:
+            file.name,
+
+          report:
+            sanitizationReport
+        });
+    }
+
+    /* ------------------------------
+       NO LOADABLE FORM
+    ------------------------------ */
+
+    if (!state)
+    {
+      return;
     }
 
     /* ------------------------------
