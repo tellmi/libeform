@@ -163,6 +163,30 @@ Rules:
 - the container MUST contain all structured resources
 - external resources MUST NOT be required
 
+## 4.1 Form Lifecycle
+
+An eForm represents a specific form version.
+
+A form version MAY define an `end_of_life` date in its manifest.
+
+The `end_of_life` property defines the date from which the issuer no longer accepts that form version.
+
+The lifecycle of a form version is independent of the lifecycle of documents that were created or submitted using that version.
+
+This allows recurring forms to be published as separate versions when their content or structure changes between periods.
+
+For example:
+
+~~~text
+membership-application-2026
+membership-application-2027
+membership-application-2028
+~~~
+
+Each version MAY define its own `end_of_life` date.
+
+The `end_of_life` property does not invalidate documents that were already submitted or accepted before the specified date.
+
 ---
 
 # 5. Embedded Container Model

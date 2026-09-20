@@ -572,6 +572,50 @@ Example:
 }
 ```
 
+## Document Lifecycle
+
+A form MAY define an `end_of_life` property in the manifest.
+
+The `end_of_life` property:
+
+- MUST contain a calendar date in ISO 8601 format (`YYYY-MM-DD`)
+- defines the date from which the issuer no longer accepts this form version
+- applies to the specific form version represented by the document
+- does not invalidate documents that were already submitted or accepted before the end-of-life date
+
+If `end_of_life` is absent, no end-of-life date is specified.
+
+Example:
+
+~~~json
+{
+  "type": "eform",
+  "version": "1.0",
+  "end_of_life": "2027-12-31",
+  "layout": [
+    "layout/page1.svg"
+  ],
+  "schema": "schema.json",
+  "data": "data.json",
+  "formulas": "formulas/formulas.json",
+  "standards": "registries/standards.json"
+}
+~~~
+
+The end-of-life date takes effect at the beginning of the specified calendar date.
+
+For example:
+
+~~~text
+2027-12-30 → accepted
+2027-12-31 → no longer accepted
+2028-01-01 → no longer accepted
+~~~
+
+The `end_of_life` property describes the acceptance lifecycle of the form version. 
+It does not define the validity or retention period of documents 
+created or submitted using that form version.
+
 Rules:
 
 - layout order defines page order
